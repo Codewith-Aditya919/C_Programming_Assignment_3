@@ -1,0 +1,24 @@
+#include <stdio.h>
+int findLength(char str[])
+{
+    int i = 0;
+    while (str[i] != '\0')
+    {
+        i++;
+    }
+    return i;
+}
+int main()
+{
+    char str[100];
+    int length;
+    printf("Enter a line of text: ");
+    fgets(str, sizeof(str), stdin);
+    length = findLength(str);
+    if (length > 0 && str[length - 1] == '\n')
+    {
+        length--;
+    }
+    printf("Length of the string = %d", length);
+    return 0;
+}
